@@ -1,0 +1,45 @@
+---
+interface Props {
+  variant: 'goals' | 'agreements' | 'resilience';
+}
+
+const { variant } = Astro.props;
+---
+
+<svg
+  class="sport-icon"
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3.2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {
+    variant === 'goals' && (
+      <>
+        <path d="M5 53 L25 22 L37 40 L45 29 L59 53 Z" fill="var(--cream)" />
+        <path d="M25 22 L25 8" />
+        <path d="M25 9 L42 14 L25 20 Z" fill="var(--ink)" />
+      </>
+    )
+  }
+  {
+    variant === 'agreements' && (
+      <>
+        <path d="M6 18 H32 V38 H6 Z" fill="var(--cream)" />
+        <path d="M22 28 H58 V48 H22 Z" fill="var(--cream)" />
+        <path d="M32 34 L38 40 L50 28" stroke-width="4" />
+      </>
+    )
+  }
+  {
+    variant === 'resilience' && (
+      <>
+        <path d="M32 6 L54 14 C 54 36 46 50 32 58 C 18 50 10 36 10 14 Z" fill="var(--cream)" />
+        <path d="M34 18 L24 34 H31 L29 46 L40 30 H33 Z" fill="var(--ink)" stroke="none" />
+      </>
+    )
+  }
+</svg>

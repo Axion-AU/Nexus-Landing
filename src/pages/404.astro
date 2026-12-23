@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page not found | Nexus"
+  description="The page you were looking for is not here."
+  noindex
+>
+  <section class="not-found">
+    <div class="wrap not-found-grid">
+      <div class="not-found-copy">
+        <p class="not-found-code">404</p>
+        <h1>This path doesn’t go anywhere.</h1>
+        <p>
+          The page you were looking for isn’t here. It may have moved, or the link may be out of
+          date.
+        </p>
+        <a class="button button--lime" href="/">
+          Back to Nexus
+          <svg class="button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12 H20"></path>
+            <path d="M13 5 L20 12 L13 19"></path>
+          </svg>
+        </a>
+      </div>
+
+      <svg class="not-found-art" viewBox="0 0 420 340" fill="none" aria-hidden="true">
+        <path
+          d="M24 300 C 140 268 40 208 150 172 C 260 136 214 52 330 60"
+          stroke="var(--purple)"
+          stroke-width="16"
+          stroke-linecap="round"
+        />
+        <path
+          d="M24 300 C 140 268 40 208 150 172 C 260 136 214 52 330 60"
+          stroke="var(--cream)"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-dasharray="2 18"
+        />
+        <circle cx="330" cy="60" r="30" fill="var(--lime)" />
+        <path d="M318 48 L342 72 M342 48 L318 72" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" />
+        <g stroke="var(--lime)" stroke-width="6" stroke-linecap="round">
+          <path d="M366 20 L382 8" />
+          <path d="M374 44 L392 44" />
+          <path d="M276 24 L262 8" />
+        </g>
+      </svg>
+    </div>
+  </section>
+</BaseLayout>

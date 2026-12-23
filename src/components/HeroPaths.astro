@@ -1,0 +1,97 @@
+---
+/**
+ * Hero artwork: two individual paths winding up into one shared route.
+ * Purely decorative; the meaning is carried by the adjacent copy.
+ */
+---
+
+<svg
+  class="hero-paths"
+  viewBox="0 0 640 560"
+  fill="none"
+  role="presentation"
+  aria-hidden="true"
+>
+  <circle class="hero-ring" cx="320" cy="200" r="86" />
+  <path
+    class="hero-horizon"
+    d="M56 424 C 216 318, 424 318, 584 424"
+  />
+
+  <g class="path path--purple">
+    <path
+      d="M40 530 C 130 470, 50 390, 150 340 C 250 290, 210 220, 300 180"
+      stroke="var(--purple)"
+      stroke-width="18"
+      stroke-linecap="round"
+    />
+    <path
+      class="path-dash"
+      d="M40 530 C 130 470, 50 390, 150 340 C 250 290, 210 220, 300 180"
+      stroke="var(--cream)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-dasharray="2 18"
+    />
+    <circle cx="40" cy="530" r="13" fill="var(--purple)" />
+    <circle cx="40" cy="530" r="5" fill="var(--cream)" />
+    <circle cx="91" cy="431" r="7" fill="var(--cream)" />
+    <circle cx="229" cy="256" r="7" fill="var(--cream)" />
+  </g>
+
+  <g class="path path--peach">
+    <path
+      d="M600 530 C 510 470, 590 390, 490 340 C 390 290, 430 220, 340 180"
+      stroke="var(--peach)"
+      stroke-width="18"
+      stroke-linecap="round"
+    />
+    <path
+      class="path-dash"
+      d="M600 530 C 510 470, 590 390, 490 340 C 390 290, 430 220, 340 180"
+      stroke="var(--cream)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-dasharray="2 18"
+    />
+    <circle cx="600" cy="530" r="13" fill="var(--peach)" />
+    <circle cx="600" cy="530" r="5" fill="var(--cream)" />
+    <circle cx="549" cy="431" r="7" fill="var(--cream)" />
+    <circle cx="411" cy="256" r="7" fill="var(--cream)" />
+  </g>
+
+  <g class="path path--shared">
+    <path
+      d="M320 180 C 348 154, 356 128, 388 108 C 408 96, 426 88, 444 80"
+      stroke="var(--lime)"
+      stroke-width="18"
+      stroke-linecap="round"
+    />
+    <path
+      class="path-dash"
+      d="M320 180 C 348 154, 356 128, 388 108 C 408 96, 426 88, 444 80"
+      stroke="var(--ink)"
+      stroke-width="3.5"
+      stroke-linecap="round"
+      stroke-dasharray="2 16"
+    />
+  </g>
+
+  <g class="hero-flag">
+    <path d="M444 92 L444 28" stroke="var(--cream)" stroke-width="6" stroke-linecap="round" />
+    <path d="M444 30 L516 48 L444 66 Z" fill="var(--lime)" />
+  </g>
+
+  <g class="hero-node">
+    <rect x="284" y="144" width="72" height="72" rx="22" fill="var(--lime)" />
+    <path d="M304 180 L316 192 L337 168" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <g class="hero-sparks" stroke="var(--lime)" stroke-width="6" stroke-linecap="round">
+    <path d="M530 96 L548 82" />
+    <path d="M536 120 L556 118" />
+    <path d="M516 72 L522 54" />
+    <path d="M222 116 L208 100" />
+    <path d="M252 92 L250 72" />
+  </g>
+</svg>

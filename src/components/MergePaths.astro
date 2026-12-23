@@ -1,0 +1,58 @@
+---
+/**
+ * Together, not identical: two individual paths that keep their own course
+ * and can join a shared path. Text is real HTML so it stays accessible.
+ */
+---
+
+<div
+  class="merge"
+  role="img"
+  aria-label="Your path and their path stay separate, and each can join a shared path that you build together."
+>
+  <div class="merge-pill merge-pill--purple merge-your">
+    <span class="merge-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <circle cx="16" cy="10" r="5" />
+        <path d="M6 28 C 6 20 10 17 16 17 C 22 17 26 20 26 28" />
+      </svg>
+    </span>
+    <span class="merge-copy">
+      <strong>Your path</strong>
+      <span>Your goals, your decisions.</span>
+    </span>
+  </div>
+
+  <svg class="merge-lines" viewBox="0 0 100 200" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <path d="M0 42 C 40 42 22 100 100 100" stroke="var(--ink)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+    <path d="M0 158 C 40 158 22 100 100 100" stroke="var(--ink)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+  </svg>
+
+  <div class="merge-pill merge-pill--lime merge-shared">
+    <span class="merge-icon" aria-hidden="true">
+      <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <circle cx="14" cy="10" r="5" />
+        <circle cx="27" cy="10" r="5" />
+        <path d="M4 28 C 4 20 8 17 14 17 C 20 17 24 20 24 28" />
+        <path d="M20 28 C 20 20 24 17 27 17 C 33 17 36 20 36 28" />
+      </svg>
+    </span>
+    <span class="merge-copy">
+      <strong>Shared path</strong>
+      <span>The goals and plans you build together.</span>
+    </span>
+  </div>
+
+  <div class="merge-pill merge-pill--peach merge-their">
+    <span class="merge-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <circle cx="16" cy="10" r="5" />
+        <path d="M6 28 C 6 20 10 17 16 17 C 22 17 26 20 26 28" />
+      </svg>
+    </span>
+    <span class="merge-copy">
+      <strong>Their path</strong>
+      <span>Their goals, their decisions.</span>
+    </span>
+  </div>
+</div>

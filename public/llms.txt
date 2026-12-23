@@ -1,0 +1,12 @@
+# Nexus
+
+Nexus is a collaborative financial wellness and planning platform for individuals and couples, made by Axion Ventures. It is in development and not available for public use.
+
+Its philosophy is that managing money together should not require sacrificing individual financial autonomy. The product is designed around personal sovereignty, financial clarity, mutual consent and protection against financial coercion.
+
+Nexus is a planning tool, not a bank. It does not accept deposits or offer financial products. It is not authorised to operate as a bank. The long-term ambition is to become a bank designed around individuals, couples and shared financial lives, but that requires capital, banking partners and regulatory approval that do not exist today.
+
+- Website: https://nexus.axionventures.com.au
+- Parent: Axion Ventures, https://axionventures.com.au
+- Status: pre-release prototype, no public accounts, no bank connections, no money movement
+- Contact: hello@axionventures.com.au
