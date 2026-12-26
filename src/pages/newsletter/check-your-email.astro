@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../config';
+---
+
+<BaseLayout
+  title="Check your email | Nexus"
+  description="Check your email for the Nexus updates confirmation link."
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Check your email.</h1>
+      <p class="section-lede">
+        We sent a confirmation link to the address you entered. Click it and you are on the list.
+        The link works for seven days.
+      </p>
+      <p class="section-note">
+        If the email does not arrive, check your spam folder or try again with the same address.
+      </p>
+      <div class="hero-actions">
+        <a class="button button--lime" href="/">Back to Nexus</a>
+        <a class="button button--lime" href={SITE.contactUrl}>Ask about Nexus</a>
+      </div>
+      <p class="section-note">
+        Read the
+        <a href="https://axionventures.com.au/policies/privacy">Axion privacy policy</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

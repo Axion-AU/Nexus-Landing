@@ -11,3 +11,4 @@ Nexus is in development. It is not a bank, is not authorised to accept deposits 
 - Status: In development. No account is available to open. Not open for sign-up.
 - Website: https://nexus.axionventures.com.au
 - Contact: https://axionventures.com.au/contact?topic=nexus
+- Newsletter: posts to /api/newsletter and forwards to the Axion double opt-in intake (Resend)

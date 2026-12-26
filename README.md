@@ -75,9 +75,11 @@ The mark is a single route that forms an N with a node at each end. It is reused
 
 ## Enquiries and availability
 
-The site has no account sign-up, waitlist or mailing list. Calls to action link to the existing Axion Ventures contact route: `https://axionventures.com.au/contact?topic=nexus`.
+The site has no account sign-up or waitlist. Contact calls to action link to the existing Axion Ventures contact route: `https://axionventures.com.au/contact?topic=nexus`.
 
 The approved availability label is: In development. No account is available to open.
+
+The updates form posts to the local `/api/newsletter` route. `public/_worker.js` forwards the email address to the Axion double opt-in newsletter intake at `https://axionventures.com.au/api/newsletter` with `source=nexus-landing` and `interests=products`. No Resend key is stored in this repository or project. Confirmation, list membership and unsubscribe are handled by the Axion Worker and Resend. `public/_routes.json` limits the Pages Function to `/api/newsletter`.
 
 ## Provisional details and integration requirements
 
@@ -105,8 +107,10 @@ Cloudflare Pages:
 - Output directory: `dist`
 - No adapter is needed because the output is fully static.
 - `public/_headers` is copied to `dist/_headers` and applies security and font-cache headers.
+- `public/_worker.js` is copied to `dist/_worker.js` and handles `/api/newsletter` as the Pages Function.
+- `public/_routes.json` is copied to `dist/_routes.json` and restricts the Function to `/api/newsletter`.
 
-Set the production domain in Cloudflare, then update `site` in `astro.config.mjs` and rebuild. Nothing has been deployed from this repository.
+Deploy with `npx wrangler pages deploy dist --project-name nexus-landing` and bind `nexus.axionventures.com.au` to that project.
 
 ## Verification
 

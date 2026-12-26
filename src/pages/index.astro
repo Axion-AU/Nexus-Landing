@@ -227,4 +227,51 @@ const schema = {
       </dl>
     </div>
   </section>
+
+  <section id="updates" class="section section--follow" aria-labelledby="updates-heading">
+    <div class="wrap follow-grid">
+      <div class="follow-copy">
+        <h2 id="updates-heading">Nexus <span class="mark-lime">updates.</span></h2>
+        <p>
+          Occasional updates about Nexus as it takes shape. You join the list only after you
+          confirm by email.
+        </p>
+        <p class="follow-alt">
+          Need to ask something now? <a href={SITE.contactUrl}>Contact Axion about Nexus</a>.
+        </p>
+      </div>
+
+      <form
+        class="follow-form"
+        method="post"
+        action="/api/newsletter"
+        aria-label="Subscribe to Nexus updates"
+      >
+        <input type="hidden" name="source" value="nexus-landing" />
+        <div style="display:none" aria-hidden="true">
+          <label>
+            Leave this field empty
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+        <label for="updates-email">Email address</label>
+        <div class="follow-row">
+          <input
+            id="updates-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          />
+          <button class="button button--lime" type="submit">Subscribe</button>
+        </div>
+        <p class="form-note">
+          We send occasional emails about Nexus and Axion products. Confirm by email and
+          unsubscribe in one click. Read the
+          <a href="https://axionventures.com.au/policies/privacy">privacy policy</a>.
+        </p>
+      </form>
+    </div>
+  </section>
 </BaseLayout>
