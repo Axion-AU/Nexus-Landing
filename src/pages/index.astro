@@ -7,6 +7,19 @@ import { SITE } from '../config';
 
 const origin = (Astro.site ?? new URL('https://nexus.axionventures.com.au')).href.replace(/\/$/, '');
 
+const faqs = [
+  {
+    question: 'Can I open a Nexus account today?',
+    answer:
+      'No. Nexus is in development and no account is available to open. There is no sign-up or waitlist yet.',
+  },
+  {
+    question: 'What does Nexus let each person choose?',
+    answer:
+      'Nexus is designed around user-controlled sharing, so each person can choose what financial information and decisions they share while planning together.',
+  },
+];
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -16,11 +29,11 @@ const schema = {
       name: 'Nexus',
       url: origin,
       description:
-        'A collaborative financial wellness and planning platform for individuals and couples, in development at Axion Ventures.',
+        'Nexus is in development at Axion Ventures for shared financial planning and saving, with control over what each person shares.',
       parentOrganization: {
         '@type': 'Organization',
-        name: 'Axion Ventures',
-        url: 'https://axionventures.com.au',
+        name: SITE.parent,
+        url: SITE.parentUrl,
       },
     },
     {
@@ -38,10 +51,19 @@ const schema = {
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Web',
       description:
-        'A collaborative financial wellness and planning platform for individuals and couples. In development and not available for public use.',
+        'Shared financial planning and saving for individuals and couples, with control over what each person shares. In development and not available for public use.',
       url: origin,
       publisher: { '@id': `${origin}/#organisation` },
       creativeWorkStatus: 'In development',
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${origin}/#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
     },
   ],
 };
@@ -52,20 +74,26 @@ const schema = {
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>
-          <span class="hero-line">Your bank is built for one.</span>
-          <span class="hero-line hero-line--lime">Your life is built for two.</span>
+          <span class="hero-line">Money should make sense</span>
+          <span class="hero-line hero-line--lime">together.</span>
         </h1>
-        <p class="lede">Make shared financial decisions without losing your independence.</p>
+        <p class="lede">
+          We are building Nexus for individuals and couples who want to plan shared financial
+          goals while choosing what they share.
+        </p>
         <div class="hero-actions">
-          <a class="button button--lime" href="#follow">
-            Follow development
+          <a class="button button--lime" href={SITE.contactUrl}>
+            Ask about Nexus
             <svg class="button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 12 H20"></path>
               <path d="M13 5 L20 12 L13 19"></path>
             </svg>
           </a>
         </div>
-        <p class="hero-status"><span class="status-dot" aria-hidden="true"></span> In development · Pre-release</p>
+        <p class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span> In development. No account is
+          available to open.
+        </p>
       </div>
 
       <div class="hero-art">
@@ -80,23 +108,23 @@ const schema = {
     </div>
   </section>
 
-  <section id="together" class="section section--together">
+  <section id="together" class="section section--together" aria-labelledby="together-heading">
     <div class="wrap split">
       <div class="split-copy">
-        <h2>Together, <span class="mark-lime">not identical.</span></h2>
+        <h2 id="together-heading">Plan around <span class="mark-lime">shared goals.</span></h2>
         <p class="section-lede">
-          Keep your own financial path, make shared plans, and decide together where to go next.
+          Saving for a home, building a buffer or planning a shared expense can mean working
+          across separate accounts and spreadsheets.
         </p>
         <p class="section-note">
-          Individual priorities and shared goals can coexist. Nexus is designed to hold both,
-          without one person’s view becoming the household’s default.
+          Nexus is being built around those shared decisions and the goals behind them.
         </p>
       </div>
       <MergePaths />
     </div>
   </section>
 
-  <section class="section section--sport" aria-labelledby="sport-heading">
+  <section id="choice" class="section section--sport" aria-labelledby="choice-heading">
     <div class="wave wave--top wave--cream" aria-hidden="true">
       <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
         <path d="M0 54 C 240 92 480 8 720 30 C 960 52 1200 78 1440 28 L1440 0 L0 0 Z" fill="currentColor"></path>
@@ -105,25 +133,29 @@ const schema = {
 
     <div class="wrap sport-inner">
       <div class="sport-head">
-        <h2 id="sport-heading">Make money a team sport.</h2>
-        <p>Shared goals, clear agreements and a buffer for the unexpected.</p>
+        <h2 id="choice-heading">Choose what you share.</h2>
+        <p>
+          People should be able to plan together without giving up control over every part of
+          their financial life. Nexus is designed to let each person choose what information and
+          decisions they share.
+        </p>
       </div>
 
       <ul class="sport-list">
         <li>
           <SportIcon variant="goals" />
-          <h3>Shared goals</h3>
-          <p>Turn big plans into a joint game plan.</p>
+          <h3>Your goals</h3>
+          <p>Keep your own priorities alongside the plan you share.</p>
         </li>
         <li>
           <SportIcon variant="agreements" />
-          <h3>Agreements</h3>
-          <p>Get on the same page and keep it clear.</p>
+          <h3>Shared decisions</h3>
+          <p>Choose together what information and decisions are shared.</p>
         </li>
         <li>
           <SportIcon variant="resilience" />
-          <h3>Resilience</h3>
-          <p>Plan for life’s curveballs together.</p>
+          <h3>Your privacy</h3>
+          <p>Stay in control of what is private and what is shared.</p>
         </li>
       </ul>
     </div>
@@ -135,164 +167,64 @@ const schema = {
     </div>
   </section>
 
-  <section class="section section--choice" aria-labelledby="choice-heading">
-    <div class="wrap choice-grid">
-      <div class="choice-copy">
-        <h2 id="choice-heading">Your money. <span class="mark-lime">Your choice.</span></h2>
-        <p class="section-lede">
-          Stay in control of your own money, with shared decisions only when you both agree.
-        </p>
-      </div>
-
-      <dl class="principles">
-        <div class="principle">
-          <dt>Personal sovereignty</dt>
-          <dd>Each person keeps their own money, priorities and privacy.</dd>
-        </div>
-        <div class="principle">
-          <dt>Financial clarity</dt>
-          <dd>Shared plans stay visible and understandable to both people.</dd>
-        </div>
-        <div class="principle">
-          <dt>Mutual consent</dt>
-          <dd>Shared decisions need both people, not whoever holds the password.</dd>
-        </div>
-        <div class="principle">
-          <dt>Protection from coercion</dt>
-          <dd>Nexus is designed with safeguards against financial control and abuse.</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="building" class="section section--building" aria-labelledby="building-heading">
+  <section id="availability" class="section section--building" aria-labelledby="availability-heading">
     <div class="wrap">
       <div class="building-head">
-        <h2 id="building-heading">What we’re building.</h2>
+        <h2 id="availability-heading">Availability.</h2>
         <p>
-          Nexus is a collaborative financial wellness and planning platform. These are the
-          capabilities it is being designed around, not features you can use today.
+          Nexus is in development. You cannot open an account. Nexus is not a bank, is not
+          authorised to accept deposits and offers no financial products.
         </p>
       </div>
 
-      <dl class="cap-list">
-        <div class="cap-item">
-          <dt>A shared plan</dt>
-          <dd>Goals, bills and priorities both people can see and shape.</dd>
-        </div>
-        <div class="cap-item">
-          <dt>Your own sanctuary</dt>
-          <dd>Private money and information that stay yours, even in a shared household.</dd>
-        </div>
-        <div class="cap-item">
-          <dt>Agreements, not assumptions</dt>
-          <dd>Shared decisions recorded clearly, with consent from both people.</dd>
-        </div>
-        <div class="cap-item">
-          <dt>Resilience for real life</dt>
-          <dd>Room for irregular income, bills and the months that don’t go to plan.</dd>
-        </div>
-        <div class="cap-item">
-          <dt>A rhythm you can keep</dt>
-          <dd>Regular check-ins that adapt to your circumstances instead of adding another chore.</dd>
-        </div>
-      </dl>
-
       <div class="building-status">
-        <p class="building-status-line"><span class="status-dot status-dot--lime" aria-hidden="true"></span> Today: a pre-release prototype.</p>
-        <p>No public accounts, no bank connections, no money movement.</p>
+        <p class="building-status-line">
+          <span class="status-dot status-dot--lime" aria-hidden="true"></span> In development. No
+          account is available to open.
+        </p>
+        <p>No bank connections, no money movement.</p>
       </div>
 
       <p class="legal-note">
-        Nexus is a planning tool, not a bank. It does not accept deposits or offer financial products.
+        Any longer-term ambition to offer banking services would be a separate step requiring
+        capital, banking partners and regulatory approval that Nexus does not have today.
       </p>
+
+      <div class="hero-actions">
+        <a class="button button--lime" href={SITE.contactUrl}>
+          Ask about Nexus
+          <svg class="button-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 12 H20"></path>
+            <path d="M13 5 L20 12 L13 19"></path>
+          </svg>
+        </a>
+      </div>
     </div>
   </section>
 
-  <section id="vision" class="section section--vision" aria-labelledby="vision-heading">
+  <section id="questions" class="section" aria-labelledby="questions-heading">
     <div class="wrap">
-      <div class="vision-head">
-        <h2 id="vision-heading">One day, a bank built for two.</h2>
-        <div class="vision-copy">
-          <p>
-            The first step is financial wellness and planning. The longer ambition is a bank
-            designed around individuals, couples and shared financial lives, one that never asks
-            either person to hand over their autonomy to take part.
-          </p>
-          <p>
-            That ambition needs capital, banking partners and regulatory approval. Nexus is not
-            authorised to operate as a bank, accept deposits or offer banking products, and it
-            does not do so today.
+      <div class="split">
+        <div>
+          <h2 id="questions-heading">Questions about <span class="mark-lime">Nexus.</span></h2>
+        </div>
+        <div>
+          <p class="section-lede">
+            Availability and what each person chooses to share.
           </p>
         </div>
       </div>
 
-      <ol class="stages">
-        <li class="stage">
-          <span class="stage-dot stage-dot--lime" aria-hidden="true"></span>
-          <h3>Planning together</h3>
-          <p class="stage-status stage-status--now">In development</p>
-          <p>Shared goals, agreements and resilience, built as a financial wellness product.</p>
-        </li>
-        <li class="stage">
-          <span class="stage-dot stage-dot--purple" aria-hidden="true"></span>
-          <h3>Moving money with regulated partners</h3>
-          <p class="stage-status">Not available</p>
-          <p>A step that requires banking partners, capital and approvals Nexus does not have today.</p>
-        </li>
-        <li class="stage">
-          <span class="stage-dot stage-dot--peach" aria-hidden="true"></span>
-          <h3>A bank designed for shared lives</h3>
-          <p class="stage-status">Ambition</p>
-          <p>The long-term aim: banking that treats a couple as two people, not one merged account.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="follow" class="section section--follow" aria-labelledby="follow-heading">
-    <div class="wave wave--top wave--cream" aria-hidden="true">
-      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false">
-        <path d="M0 54 C 240 92 480 8 720 30 C 960 52 1200 78 1440 28 L1440 0 L0 0 Z" fill="currentColor"></path>
-      </svg>
-    </div>
-
-    <div class="wrap follow-grid">
-      <div class="follow-copy">
-        <h2 id="follow-heading">Follow <span class="mark-lime">the path.</span></h2>
-        <p>
-          Nexus is in development. Register your interest and we’ll send occasional notes as it
-          takes shape.
-        </p>
-        <p class="follow-alt">
-          Prefer email? Write to
-          <a href={`mailto:${SITE.interestEmail}`}>{SITE.interestEmail}</a>.
-        </p>
-      </div>
-
-      <form
-        class="follow-form"
-        action={`mailto:${SITE.interestEmail}?subject=Nexus%20development%20updates`}
-        method="post"
-        enctype="text/plain"
-      >
-        <label for="interest-email">Your email</label>
-        <div class="follow-row">
-          <input
-            id="interest-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            placeholder="you@example.com"
-            required
-          />
-          <button class="button button--lime" type="submit">Register interest</button>
-        </div>
-        <p class="form-note">
-          This opens your email app. Nothing is stored on this site, and there is no mailing list
-          yet.
-        </p>
-      </form>
+      <dl class="principles">
+        {
+          faqs.map((faq) => (
+            <div class="principle">
+              <dt>{faq.question}</dt>
+              <dd>{faq.answer}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </section>
 </BaseLayout>

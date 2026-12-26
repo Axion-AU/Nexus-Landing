@@ -2,7 +2,7 @@
 
 The standalone product website for **Nexus**, a collaborative financial wellness and planning platform for individuals and couples, built by **Axion Ventures**.
 
-Nexus is in development. It is not a bank, does not accept deposits and does not offer financial products. This site introduces the product philosophy, explains the capabilities being designed, and provides a way to follow development.
+Nexus is in development. It is not a bank, does not accept deposits and does not offer financial products. This site introduces the product philosophy, explains what is being designed, and routes enquiries to Axion Ventures. There is no sign-up or waitlist.
 
 ## Stack
 
@@ -68,40 +68,30 @@ The mark is a single route that forms an N with a node at each end. It is reused
 
 ## Content and configuration
 
-- `src/config.ts` holds the site name, descriptions, parent company and interest email.
+- `src/config.ts` holds the site name, descriptions, parent company, contact route and parent URL.
 - `astro.config.mjs` holds the canonical origin as `site`. **It is currently provisional (`https://nexus.axionventures.com.au`).** Change it to the real deployment URL before publishing. Canonical tags, Open Graph URLs, the sitemap and robots.txt all follow it.
-- Homepage structured data (Organization, WebSite, SoftwareApplication) is generated in `src/pages/index.astro`.
+- Homepage structured data (Organization, WebSite, SoftwareApplication, FAQPage) is generated in `src/pages/index.astro`.
 - Capability claims are deliberately high level. They are drawn from the existing Nexus product documentation (shared planning, individual sanctuary, consent-based agreements, resilience and adaptive check-ins) and are always framed as intended, not available.
 
-## Following development
+## Enquiries and availability
 
-The interest form uses a `mailto:` action. It opens a draft in the visitor's email app and the site stores nothing. There is no submission backend, no mailing list and no analytics.
+The site has no account sign-up, waitlist or mailing list. Calls to action link to the existing Axion Ventures contact route: `https://axionventures.com.au/contact?topic=nexus`.
 
-`SITE.interestEmail` is currently the Axion general address, `hello@axionventures.com.au`.
-
-Before launch this needs one of:
-
-1. A confirmed Nexus mailbox and a real intake endpoint (form service or a small serverless function) wired to the form, or
-2. An explicit decision to keep the mailto pathway and a confirmed address.
-
-It also needs a privacy notice describing what is collected, where it is stored and how long it is kept. The on-page note explains the interim mechanism honestly.
+The approved availability label is: In development. No account is available to open.
 
 ## Provisional details and integration requirements
 
 | Item             | Current value                          | Requirement                                              |
 | ---------------- | -------------------------------------- | -------------------------------------------------------- |
 | Production domain | `nexus.axionventures.com.au` (provisional) | Confirm the domain, then update `site` in `astro.config.mjs` |
-| Contact email     | `hello@axionventures.com.au`            | Confirm a Nexus-specific address or approve the general one |
-| Interest intake   | `mailto:` only                         | Connect a real endpoint and publish a privacy notice       |
+| Contact route     | `https://axionventures.com.au/contact?topic=nexus` | Confirm final URL if the Axion site moves                |
 | Analytics         | None                                   | Decide whether any is wanted, with consent where required  |
 | Social profiles   | None                                   | Add handles to metadata and structured data if they exist  |
-
-Do not add a fake form handler. If the mailto mechanism is replaced, the on-page note must change with it.
 
 ## SEO, AEO and GEO
 
 - Unique title, description, canonical URL, Open Graph and Twitter metadata
-- JSON-LD for the organisation, website and software application
+- JSON-LD for the organisation, website, software application and FAQ
 - Generated `sitemap.xml` and `robots.txt`
 - `llms.txt` for answer engines and agents
 - Semantic headings and direct product definitions in the copy
@@ -128,8 +118,7 @@ Set the production domain in Cloudflare, then update `site` in `astro.config.mjs
 
 ## Outstanding requirements
 
-- Confirm the production domain and the Nexus contact address.
-- Connect a real interest intake service and publish a privacy policy.
+- Confirm the production domain.
 - Legal review of the banking and regulatory statements before public launch.
 - Add social profile URLs to the structured data if they exist.
 - Deploy the site. This repository has not been deployed anywhere.

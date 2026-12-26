@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { SITE } from '../config';
 ---
 
 <header class="site-header">
@@ -10,12 +11,12 @@ import Logo from './Logo.astro';
 
     <nav class="primary-nav" aria-label="Primary">
       <ul>
-        <li><a href="/#together">Together</a></li>
-        <li><a href="/#building">What we’re building</a></li>
-        <li><a href="/#vision">The vision</a></li>
+        <li><a href="/#together">Plan together</a></li>
+        <li><a href="/#choice">What you share</a></li>
+        <li><a href="/#availability">Availability</a></li>
       </ul>
     </nav>
 
-    <a class="button button--lime header-cta" href="/#follow">Follow development</a>
+    <a class="button button--lime header-cta" href={SITE.contactUrl}>Ask about Nexus</a>
   </div>
 </header>
